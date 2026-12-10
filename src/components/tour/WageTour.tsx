@@ -15,6 +15,13 @@ const EDGE = 12;
 const FIND_TIMEOUT = 1500;
 /** 引导开关「关掉过」的标记：只存当前标签页，刷新即清 */
 const GUIDE_OFF_KEY = "wage_guide_off";
+/**
+ * 引导进度。静态导出版里跳页是整页加载（router.push 到 xxx.html 会重载文档），
+ *组件重新挂载、内存状态全丢；把「进行中 + 第几步」存进 sessionStorage，
+ *整页加载后恢复，引导才能跨页继续。
+ */
+const TOUR_INDEX_KEY = "wage_tour_idx";
+const TOUR_ACTIVE_KEY = "wage_tour_active";
 
 function readGuideOff() {
   try {
@@ -28,6 +35,26 @@ function writeGuideOff(off: boolean) {
   try {
     if (off) window.sessionStorage.setItem(GUIDE_OFF_KEY, "1");
     else window.sessionStorage.removeItem(GUIDE_OFF_KEY);
+  } catch {
+    /* 隐私模式忽略 */
+  }
+}
+
+function readTourProgress(): { index: number; active: boolean } {
+  try {
+    const active = window.sessionStorage.getItem(TOUR_ACTIVE_KEY) === "1";
+    const raw = Number(window.sessionStorage.getItem(TOUR_INDEX_KEY) ?? "0");
+    return { index: Number.isFinite(raw) && raw >= 0 ? raw : 0, active };
+  } catch {
+    return { index: 0, active: false };
+  }
+}
+
+function writeTourProgress(index: number, active: boolean) {
+  try {
+    window.sessionStorage.setItem(TOUR_INDEX_KEY, String(index));
+    if (active) window.sessionStorage.setItem(TOUR_ACTIVE_KEY, "1");
+    else window.sessionStorage.removeItem(TOUR_ACTIVE_KEY);
   } catch {
     /* 隐私模式忽略 */
   }
@@ -220,11 +247,18 @@ export function WageTour() {
       | PerformanceNavigationTiming
       | undefined;
     if (nav?.type === "reload") {
-      try {
-        window.sessionStorage.removeItem(GUIDE_OFF_KEY);
-      } catch {
-        /* 隐私模式忽略 */
-      }
+      // 真刷新：清掉「关掉过」标记和进度，回到「一进来从头播」的演示状态
+      writeGuideOff(false);
+      writeTourProgress(0, false);
+      setGuideOff(false);
+      return;
+    }
+    // 整页跳页（静态导出的 xxx.html）或 SPA 切页：恢复引导进度继续播
+    const progress = readTourProgress();
+    if (progress.active && !readGuideOff()) {
+      settledRef.current = true;
+      setIndex(progress.index);
+      setOpen(true);
     }
     setGuideOff(readGuideOff());
   }, []);
@@ -257,6 +291,7 @@ export function WageTour() {
     }
     settledRef.current = true;
     const timer = window.setTimeout(() => {
+      writeTourProgress(0, true);
       setIndex(0);
       setOpen(true);
     }, 420);
@@ -265,6 +300,7 @@ export function WageTour() {
 
   const finish = useCallback(() => {
     writeGuideOff(true);
+    writeTourProgress(0, false);
     setGuideOff(true);
     window.dispatchEvent(new CustomEvent(WAGE_TOUR_SHEET_EVENT, { detail: { open: false } }));
     setOpen(false);
@@ -274,6 +310,7 @@ export function WageTour() {
 
   const start = useCallback(() => {
     writeGuideOff(false);
+    writeTourProgress(0, true);
     setGuideOff(false);
     // 引导固定从群组页起步
     if (!stepMatchesPage(steps[0], window.location.pathname)) {
@@ -282,6 +319,12 @@ export function WageTour() {
     setIndex(0);
     setOpen(true);
   }, [router, steps]);
+
+  /** 翻到第 i 步：同步写盘，整页加载后能准确恢复 */
+  const goTo = useCallback((i: number) => {
+    writeTourProgress(i, true);
+    setIndex(i);
+  }, []);
 
   /** 路由不在这一步所在页 → 自动跳页；面板步骤广播展开 */
   useEffect(() => {
@@ -510,7 +553,7 @@ export function WageTour() {
             <button
               type="button"
               className={`${styles.btn} ${styles.ghost}`}
-              onClick={() => setIndex((i) => Math.max(0, i - 1))}
+              onClick={() => goTo(Math.max(0, index - 1))}
               disabled={index === 0}
               style={index === 0 ? { visibility: "hidden" } : undefined}
             >
@@ -521,7 +564,7 @@ export function WageTour() {
               className={`${styles.btn} ${styles.main}`}
               onClick={() => {
                 if (index === steps.length - 1) finish();
-                else setIndex((i) => i + 1);
+                else goTo(index + 1);
               }}
             >
               {index === steps.length - 1 ? "开始体验" : "下一步"}
