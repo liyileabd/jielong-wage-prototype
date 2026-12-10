@@ -1,0 +1,51 @@
+.bar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: var(--tabbar-height);
+  padding: 0 2px 6px;
+  background: var(--bg-surface);
+  box-shadow: 0 -0.5px 0 var(--line);
+  flex: 0 0 auto;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 68px;
+  height: 46px;
+  justify-content: flex-end;
+  color: #8b8f94;
+  transition: color 0.15s ease;
+}
+
+.label {
+  font-size: 10px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.active {
+  color: var(--text-1);
+}
+
+.active .label {
+  font-weight: 500;
+}
+
+/* 中间的「创建发布」：黑色圆角方块，略微上浮 */
+.centerBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -6px;
+  margin-bottom: 1px;
+  border-radius: 9px;
+  background: #17181a;
+  color: #fff;
+}

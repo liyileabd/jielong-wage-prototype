@@ -1,0 +1,238 @@
+/* 新手引导层：挂在手机外壳里，坐标与 boundingClientRect 同一套 */
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+}
+
+.mask {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.fullMask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  animation: tourFade 0.18s ease-out;
+}
+
+/* 只画框，不吃点击，高亮区里的元素照常可见 */
+.ring {
+  position: absolute;
+  border: 2px solid #15bf9f;
+  border-radius: 12px;
+  box-sizing: border-box;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(21, 191, 159, 0.16);
+  animation: tourBreath 2s ease-in-out infinite;
+}
+
+.bubble {
+  position: absolute;
+  box-sizing: border-box;
+  /** 宽度只由内容决定，和 left 无关：定位才不会来回抖 */
+  width: max-content;
+  min-width: 280px;
+  max-width: 340px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(17, 17, 17, 0.18);
+}
+
+/* 位置算好后再弹入，避免从屏幕中间跳过来 */
+.popIn {
+  animation: tourPop 0.18s ease-out;
+}
+
+.arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.arrow_top {
+  top: -6px;
+}
+
+.arrow_bottom {
+  bottom: -6px;
+}
+
+.arrow_left {
+  left: -6px;
+}
+
+.arrow_right {
+  right: -6px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count {
+  color: var(--text-3, #9aa2a8);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.headRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 右下角浮标：决策点 + 新功能指引 */
+.corner {
+  position: absolute;
+  right: 14px;
+  bottom: 84px;
+  z-index: 399;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* 决策点总开关：黄=显示，灰=隐藏 */
+.decisionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: #eceff1;
+  color: #7b838a;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(17, 17, 17, 0.14);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.decisionBtnOn {
+  background: #ffc61a;
+  color: #4a3600;
+}
+
+.decisionDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.skip {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--text-3, #9aa2a8);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.title {
+  margin: 8px 0 0;
+  color: var(--text-1, #17181a);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.desc {
+  margin: 6px 0 0;
+  color: var(--text-2, #5f666c);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  min-width: 78px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ghost {
+  border: 1px solid var(--line, #e7e9eb);
+  background: #fff;
+  color: var(--text-2, #5f666c);
+}
+
+.main {
+  border: 0;
+  background: var(--brand, #478f7a);
+  color: #fff;
+}
+
+@keyframes tourFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tourPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tourBreath {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(21, 191, 159, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(21, 191, 159, 0.1);
+  }
+}
+
+/* 新功能指引开关：绿=开（进群组页会自动播），灰=关（不再弹，刷新恢复） */
+.guideBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: #eceff1;
+  color: #7b838a;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(17, 17, 17, 0.14);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.guideBtnOn {
+  background: var(--brand, #478f7a);
+  color: #fff;
+}

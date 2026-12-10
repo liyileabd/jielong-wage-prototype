@@ -1,0 +1,150 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border: 0;
+  animation: fade 0.16s ease-out;
+}
+
+.sheet {
+  position: relative;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 0 0 26px;
+  box-shadow: 0 -2px 16px rgba(17, 17, 17, 0.08);
+  animation: rise 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 2px;
+}
+
+.title {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.manage {
+  font-size: var(--fs-13);
+  color: var(--brand);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px 0;
+  padding: 16px 6px 6px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(17, 17, 17, 0.06);
+}
+
+.label {
+  font-size: var(--fs-11);
+  color: var(--text-2);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 图标底色 */
+.toneMint {
+  background: #12c2b0;
+}
+
+.toneLilac {
+  background: #7b7bf5;
+}
+
+.toneSky {
+  background: #4a90f7;
+}
+
+.toneSand {
+  background: #f5a623;
+}
+
+.toneRose {
+  background: #f2604c;
+}
+
+.toneBlue {
+  background: #2f80ed;
+}
+
+.toneViolet {
+  background: #3f7cf6;
+}
+
+.toneTeal {
+  background: #22c07a;
+}
+
+.toneAmber {
+  background: #f2b21a;
+}
+
+.toneGray {
+  background: #b3b8c0;
+}
+
+/* 待设计占位项 */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  opacity: 0.5;
+}
+
+.placeholderIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  border: 1px dashed var(--line-strong);
+  color: var(--text-3);
+  background: var(--bg-sunken);
+}

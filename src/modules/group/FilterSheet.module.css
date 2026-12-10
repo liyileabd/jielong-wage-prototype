@@ -1,0 +1,174 @@
+/* 筛选：从导航栏下方下拉，覆盖页面内容，下方留遮罩 */
+.overlay {
+  position: absolute;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-height: 84%;
+  background: var(--bg-surface);
+  border-bottom: 0.5px solid var(--line);
+  animation: drop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.mask {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: rgba(0, 0, 0, 0.4);
+  animation: fade 0.22s ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 16px 0;
+}
+
+.groupTitle {
+  font-size: var(--fs-14);
+  font-weight: 400;
+  color: var(--text-1);
+  margin: 18px 0 10px;
+}
+
+.body > .groupTitle:first-child {
+  margin-top: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.statusRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 33px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  font-size: var(--fs-14);
+  color: var(--text-1);
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.chipActive {
+  border-color: transparent;
+  background: var(--brand);
+  color: #fff;
+}
+
+/* 时间条件 */
+.rangeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 32%;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  font-size: var(--fs-14);
+  color: var(--text-2);
+  flex: 0 0 auto;
+}
+
+.chev {
+  color: var(--text-2);
+}
+
+.range {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  font-size: var(--fs-14);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.tilde {
+  font-style: normal;
+  color: var(--text-4);
+}
+
+/* 底部按钮 */
+.footer {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 12px;
+  padding: 16px 16px 16px;
+}
+
+.reset,
+.confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-16);
+}
+
+.reset {
+  width: 104px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  color: var(--text-2);
+}
+
+.confirm {
+  flex: 1;
+  background: var(--brand);
+  color: #fff;
+}

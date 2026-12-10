@@ -1,0 +1,180 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--space-3) var(--space-6);
+}
+
+.scroll::-webkit-scrollbar {
+  width: 0;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.action {
+  flex: 1 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.actionMain {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(71, 143, 122, 0.22);
+}
+
+.actionGhost {
+  background: var(--bg-surface);
+  color: var(--text-1);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.description {
+  margin: var(--space-4) 2px 0;
+  font-size: var(--fs-14);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--text-1);
+}
+
+.sectionTitle {
+  margin: var(--space-5) 2px var(--space-2);
+  font-size: var(--fs-13);
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.examples {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.example {
+  flex: 1 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 96px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-13);
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.exampleIcon {
+  display: flex;
+  color: var(--text-2);
+}
+
+.exampleLabel {
+  font-size: var(--fs-13);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.records {
+  margin-top: 10px;
+}
+
+.recordHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-4) 2px var(--space-2);
+}
+
+.recordHead .sectionTitle {
+  margin: 0;
+}
+
+.recordCount {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.recordIcon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-weak);
+  color: var(--brand);
+}
+
+.recordMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.recordTitle {
+  font-size: var(--fs-15);
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.recordMeta {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+/* 撤回留痕：记录不删，标一下状态 */
+.revokedTag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-sunken);
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  font-style: normal;
+  line-height: 1.6;
+  vertical-align: 1px;
+}
+
+.recordArrow {
+  flex: 0 0 auto;
+  color: var(--text-3);
+}
+

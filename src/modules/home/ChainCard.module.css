@@ -1,0 +1,158 @@
+.card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 14px 14px 12px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 10px;
+}
+
+.main {
+  display: block;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.title {
+  min-width: 0;
+  font-size: var(--fs-16);
+  font-weight: 600;
+  color: var(--text-1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  letter-spacing: 0.1px;
+}
+
+/* 已整份撤回：卡片留着，弱化标题，右侧标灰「已撤回」 */
+.cardRevoked .title {
+  color: var(--text-3);
+}
+
+.revokedTag {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-sunken);
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.revokedFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 11px;
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+/* 已撤回卡片的「···」：只放一个「删除」 */
+.revokedMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  margin: -2px -2px -2px 0;
+  color: var(--text-3);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dcdee1;
+  flex: 0 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3.5px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 13px;
+  height: 10px;
+  margin-left: -6.5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.owner {
+  color: var(--text-2);
+}
+
+.time {
+  color: var(--text-3);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--text-3);
+}
+
+.desc {
+  margin-top: 4px;
+  padding-left: 24px;
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  line-height: 1.5;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 11px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  color: var(--text-3);
+}

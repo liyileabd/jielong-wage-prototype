@@ -1,0 +1,250 @@
+/* 「决策点」黄色标注 + 悬浮说明 */
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 7px;
+  border: none;
+  border-radius: 7px;
+  background: #ffc61a;
+  color: #4a3600;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+  cursor: help;
+  box-shadow: 0 2px 7px rgba(176, 118, 0, 0.3);
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mark:hover,
+.mark:focus-visible {
+  background: #ffcf45;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(176, 118, 0, 0.38);
+  outline: none;
+}
+
+.flag {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+/* 圈住目标区域：黄框 + 右上角黄标 */
+.boxWrap {
+  position: relative;
+}
+
+.boxWrap::after {
+  content: "";
+  position: absolute;
+  inset: -5px -7px -5px -7px;
+  border: 1.5px solid #ffc61a;
+  border-radius: 12px;
+  background: rgba(255, 198, 26, 0.06);
+  pointer-events: none;
+}
+
+.boxTag {
+  position: absolute;
+  right: -7px;
+  top: -15px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 7px;
+  border: none;
+  border-radius: 7px;
+  background: #ffc61a;
+  color: #4a3600;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+  cursor: help;
+  box-shadow: 0 2px 7px rgba(176, 118, 0, 0.3);
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.boxTag:hover,
+.boxTag:focus-visible {
+  background: #ffcf45;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* 角标改挂左侧：贴着页面右边缘的元素（如页头铃铛）用它，避免超出手机框 */
+.boxTagLeft {
+  right: 100%;
+  margin-right: 6px;
+  top: 50%;
+  margin-top: -11px;
+  white-space: nowrap;
+  width: max-content;
+}
+
+/* 角标挂左上：上方右侧被别的标注占了时用 */
+.boxTagStart {
+  right: auto;
+  left: 0;
+}
+
+/* 浮层 */
+.pop {
+  position: fixed;
+  z-index: 90;
+  max-height: min(64vh, 540px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 13px 14px 12px;
+  border: 1px solid #f0d48a;
+  border-left: 3px solid #f0a500;
+  border-radius: 12px;
+  background: #fffdf6;
+  box-shadow: 0 14px 34px rgba(60, 44, 6, 0.18);
+  color: #2f2a1f;
+  text-align: left;
+  animation: pop 0.14s ease-out;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 只有一句话的极简形态：一张小卡片，读完就走 */
+.popCompact {
+  padding: 10px 12px 11px;
+}
+
+.popCompact .title {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.kicker {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #ffe9a8;
+  color: #8a6100;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.title {
+  margin: 7px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1f1b12;
+}
+
+.current {
+  margin: 0 0 9px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #5c5445;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 0 2px;
+  border-top: 1px dashed #ecd9a4;
+}
+
+.optionName {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2f2a1f;
+  margin-bottom: 3px;
+}
+
+.line {
+  margin: 0 0 3px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #5c5445;
+  padding-left: 22px;
+  position: relative;
+}
+
+.line:last-child {
+  margin-bottom: 0;
+}
+
+.gain,
+.cost {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.gain {
+  background: #e8f5e6;
+  color: #2c7a34;
+}
+
+.cost {
+  background: #fdecec;
+  color: #b23b3b;
+}
+
+.suggest {
+  margin-top: 9px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: #fff4cf;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #6b5312;
+}
+
+.suggestTag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f0a500;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.impact {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8a8172;
+}
+
+/* 引导播放时先把决策标注收起来，别和镂空高亮抢注意力 */
+:global(body[data-tour-open="1"]) .mark,
+:global(body[data-tour-open="1"]) .boxTag {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(body[data-tour-open="1"]) .boxWrap::after {
+  opacity: 0;
+}

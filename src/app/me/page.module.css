@@ -1,0 +1,328 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #fff;
+}
+
+.scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 12px 40px;
+}
+
+/* ---------- 顶部资料 ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 4px 20px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dcdee1;
+  flex: 0 0 auto;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.avatar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 19px;
+  height: 19px;
+  margin-left: -9.5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 40px;
+  height: 30px;
+  margin-left: -20px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nickname {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: 0.2px;
+}
+
+.nameChevron {
+  color: var(--text-2);
+}
+
+.roleTag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.uidRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.uid {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  letter-spacing: 0.2px;
+}
+
+.copy {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- 会员卡 ---------- */
+.vipCard {
+  background: linear-gradient(150deg, #26262a, #141416 62%, #1e1e22);
+  border-radius: 16px;
+  padding: 15px 15px 14px;
+  box-shadow: 0 8px 22px rgba(20, 20, 22, 0.18);
+}
+
+.vipTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.vipBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #f7d9a0, #e0a94f);
+  color: #4a3410;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.vipTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.vipTitle {
+  font-size: var(--fs-17);
+  font-weight: 600;
+  color: #fff;
+}
+
+.vipDesc {
+  font-size: 9.5px;
+  color: #a9a9b0;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.vipBtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(145deg, #fbe0b4, #f0c07a);
+  color: #4a3410;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+
+.vipBenefits {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 0 6px;
+}
+
+.vipBenefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.vipIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #35353a;
+  color: #f2e3c8;
+}
+
+.vipBenefitLabel {
+  font-size: 10px;
+  color: #d3d3d8;
+  white-space: nowrap;
+}
+
+/* ---------- 云空间 / AI ---------- */
+.meterCard {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 15px 15px 17px;
+  margin-top: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.meterRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.meterRowSecond {
+  margin-top: 22px;
+}
+
+.meterLabel {
+  font-size: var(--fs-15);
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.meterValue {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.meterTrack {
+  height: 4px;
+  border-radius: 2px;
+  background: #eff0f2;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #cfd2d6;
+}
+
+/* ---------- 四宫格 ---------- */
+.quadCard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 18px 6px;
+  margin-top: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.quadItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-1);
+}
+
+.quadLabel {
+  font-size: var(--fs-13);
+  color: var(--text-1);
+}
+
+/* ---------- 列表 ---------- */
+.listCard {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  margin-top: 12px;
+  padding: 2px 0;
+  box-shadow: var(--shadow-card);
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 54px;
+  padding: 0 15px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.listRow:last-child {
+  border-bottom: none;
+}
+
+.listIcon {
+  color: var(--text-1);
+  flex: 0 0 auto;
+}
+
+.listLabel {
+  font-size: var(--fs-15);
+  color: var(--text-1);
+}
+
+.listChevron {
+  margin-left: auto;
+  color: var(--text-4);
+}
+
+.version {
+  text-align: center;
+  font-size: var(--fs-11);
+  color: var(--text-4);
+  padding: 22px 0 4px;
+}
+
+.tourReplay {
+  display: block;
+  text-align: center;
+  font-size: var(--fs-12);
+  color: var(--brand);
+  padding: 10px 0 24px;
+  text-decoration: none;
+}

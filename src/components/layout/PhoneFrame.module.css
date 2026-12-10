@@ -1,0 +1,35 @@
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #e9eaec;
+  padding: 0;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  width: var(--app-width);
+  height: 100vh;
+  max-height: 812px;
+  background: var(--bg-page);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(17, 17, 17, 0.12);
+}
+
+.viewport {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--bg-page);
+}
+
+@media (max-height: 820px) {
+  .phone {
+    max-height: none;
+  }
+}
