@@ -119,6 +119,14 @@
   min-width: 0;
 }
 
+/* 工资条负责人：多人时用顿号连接，过长省略 */
+.owners {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .chev {
   color: var(--text-4);
   flex: 0 0 auto;

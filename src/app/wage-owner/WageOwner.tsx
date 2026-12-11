@@ -6,6 +6,7 @@ import { NavBar } from "@/components/layout/NavBar";
 import { Icon } from "@/components/ui/Icon";
 import { groups } from "@/mocks/data";
 import { h, backTo } from "@/lib/nav";
+import { getWageOwners, setWageOwners } from "@/lib/wage-owners";
 import styles from "./WageOwner.module.css";
 
 /** 原型假数据的拼音首字母 / 全拼，用于微信式联系人分组排序 */
@@ -27,7 +28,10 @@ export function WageOwner() {
 
   const backHref = from ? backTo(from, "group-manage") : h("group-manage", { id: group.id });
   const members = group.members ?? [];
-  const [checked, setChecked] = useState<string[]>([group.ownerName]);
+  // 进入时回显上次选的负责人；没有记录时默认群主本人
+  const [checked, setChecked] = useState<string[]>(() =>
+    typeof window === "undefined" ? [group.ownerName] : getWageOwners(group.id, [group.ownerName])
+  );
   const [keyword, setKeyword] = useState("");
 
   const toggle = (name: string) => {
@@ -37,6 +41,7 @@ export function WageOwner() {
   };
 
   const confirm = () => {
+    setWageOwners(group.id, checked);
     window.location.href = backHref;
   };
 

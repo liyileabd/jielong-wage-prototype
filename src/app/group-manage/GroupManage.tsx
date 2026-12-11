@@ -6,6 +6,7 @@ import { NavBar } from "@/components/layout/NavBar";
 import { Icon } from "@/components/ui/Icon";
 import { groups } from "@/mocks/data";
 import { h } from "@/lib/nav";
+import { getWageOwners } from "@/lib/wage-owners";
 import styles from "./GroupManage.module.css";
 
 export function GroupManage() {
@@ -19,6 +20,10 @@ export function GroupManage() {
   const [publishRule, setPublishRule] = useState(0);
   const [joinReason, setJoinReason] = useState(0);
   const [saved, setSaved] = useState(false);
+  // 工资条负责人：展示选中的全部人（默认群主本人）
+  const [owners] = useState<string[]>(() =>
+    typeof window === "undefined" ? [group.ownerName] : getWageOwners(group.id, [group.ownerName])
+  );
 
   const inviteOptions = ["所有人均可邀请进群", "仅管理员可邀请"];
   const publishOptions = ["所有人均可发布群接龙", "仅管理员可发布"];
@@ -140,7 +145,7 @@ export function GroupManage() {
           <a href={h("wage-owner", { id: group.id })} className={styles.row} data-tour="wage-owner-entry">
             <span className={styles.label}>工资条负责人</span>
             <span className={styles.value}>
-              {group.ownerName}
+              <span className={styles.owners}>{owners.join("、")}</span>
               <Icon name="chevron" size={13} className={styles.chev} />
             </span>
           </a>
