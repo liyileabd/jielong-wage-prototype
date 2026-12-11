@@ -91,7 +91,7 @@ const STEPS: WageTourStep[] = [
     targets: ["wage-file", "wage-setting", "wage-privacy"],
     place: "bottom",
     title: "发布设置：月份、标题、只看自己",
-    desc: "导入后确认所属月份和标题。「员工只能查看自己的工资条」默认开启、不能关——这是工资条和接龙最不一样的地方，每人只拿到自己那一行。",
+    desc: "导入后确认所属月份和标题。「员工只能查看自己的工资条」默认开启、不能关。",
   },
   {
     page: "wage-match",
