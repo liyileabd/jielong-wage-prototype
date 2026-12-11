@@ -115,7 +115,7 @@ const STEPS: WageTourStep[] = [
     target: "wage-row-action",
     place: "top",
     title: "撤回与重发",
-    desc: "1、不支持修改；2、可以单条撤回；3、在发布24小时内可以整份撤回。",
+    desc: "撤回工资条后可以重发。",
   },
   {
     page: "wage-status",
