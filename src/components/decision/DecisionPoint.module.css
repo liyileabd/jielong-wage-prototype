@@ -37,6 +37,12 @@
   position: relative;
 }
 
+/* 黄框贴合文字宽度（页头标题等窄元素） */
+.boxWrapInline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
 .boxWrap::after {
   content: "";
   position: absolute;
@@ -90,6 +96,17 @@
 .boxTagStart {
   right: auto;
   left: 0;
+}
+
+/* 角标挂右侧：标题这类顶部空间被裁掉的元素，用 right 贴在文字右边 */
+.boxTagRight {
+  right: auto;
+  left: 100%;
+  top: 50%;
+  margin-left: 6px;
+  margin-top: -11px;
+  white-space: nowrap;
+  width: max-content;
 }
 
 /* 浮层 */

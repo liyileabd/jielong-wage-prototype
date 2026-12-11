@@ -60,3 +60,8 @@
   font-size: var(--fs-16);
   font-weight: 500;
 }
+
+/* 标题里挂了决策点标注时，放开裁切让右侧角标露出 */
+.titleNode {
+  overflow: visible;
+}

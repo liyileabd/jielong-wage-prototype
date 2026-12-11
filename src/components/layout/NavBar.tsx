@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import styles from "./NavBar.module.css";
 
 interface NavBarProps {
-  title?: string;
+  title?: ReactNode;
   back?: boolean;
   right?: ReactNode;
   transparent?: boolean;
@@ -39,7 +39,7 @@ export function NavBar({
             </button>
           ))}
       </div>
-      <h1 className={styles.title}>{title}</h1>
+      <h1 className={`${styles.title} ${typeof title !== "string" ? styles.titleNode : ""}`}>{title}</h1>
       <div className={`${styles.side} ${styles.right}`}>{right}</div>
     </header>
   );

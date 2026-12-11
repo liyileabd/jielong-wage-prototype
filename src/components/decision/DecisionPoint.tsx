@@ -33,8 +33,10 @@ interface DecisionPointProps {
    * 不传：就是一枚独立的黄标。
    */
   children?: ReactNode;
-  /** 角标位置：默认右上角；贴页面右边缘的元素用 left（挂左侧），顶部空间被占时用 start（挂左上） */
-  tagPlace?: "top" | "left" | "start";
+  /** 角标位置：默认右上角；贴页面右边缘的元素用 left（挂左侧），顶部空间被占时用 start（挂左上），标题这类窄元素用 right（挂右侧） */
+  tagPlace?: "top" | "left" | "start" | "right";
+  /** 黄框贴合文字宽度（如页头标题），默认按块级占满 */
+  inline?: boolean;
 }
 
 const POP_W = 304;
@@ -56,6 +58,7 @@ export function DecisionPoint({
   impact,
   children,
   tagPlace = "top",
+  inline = false,
 }: DecisionPointProps) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ left: number; top: number; side: "top" | "bottom" } | null>(null);
@@ -177,13 +180,23 @@ export function DecisionPoint({
   if (children) {
     return (
       <>
-        <div className={styles.boxWrap} onMouseEnter={show} onMouseLeave={hide}>
+        <div
+          className={`${styles.boxWrap} ${inline ? styles.boxWrapInline : ""}`}
+          onMouseEnter={show}
+          onMouseLeave={hide}
+        >
           {children}
           <button
             ref={markRef as React.RefObject<HTMLButtonElement>}
             type="button"
             className={`${styles.boxTag} ${
-              tagPlace === "left" ? styles.boxTagLeft : tagPlace === "start" ? styles.boxTagStart : ""
+              tagPlace === "left"
+                ? styles.boxTagLeft
+                : tagPlace === "start"
+                  ? styles.boxTagStart
+                  : tagPlace === "right"
+                    ? styles.boxTagRight
+                    : ""
             }`}
             onMouseEnter={show}
             onMouseLeave={hide}

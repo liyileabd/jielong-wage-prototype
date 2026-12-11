@@ -1,6 +1,5 @@
 import type { WageEmployee } from "@/types";
 import { Icon } from "@/components/ui/Icon";
-import { DecisionPoint } from "@/components/decision/DecisionPoint";
 import { deductions, formatMoney, grossPay, netPay } from "./wage";
 import styles from "./WageDetailView.module.css";
 
@@ -23,7 +22,6 @@ const rows = [
 ] as const;
 
 export function WageDetailView({ employee, dateOrDept, readOnly = false }: WageDetailViewProps) {
-  /** 合计区：员工端是「确认」落点，负责人的查看页不挂决策标注 */
   const totals = (
     <>
       <p className={styles.section}>合计</p>
@@ -62,17 +60,7 @@ export function WageDetailView({ employee, dateOrDept, readOnly = false }: WageD
           })}
         </div>
 
-        {readOnly ? (
-          <DecisionPoint
-            index={3}
-            label="员工确认"
-            title="是否要做员工确认工资条（签字或点确认）"
-          >
-            {totals}
-          </DecisionPoint>
-        ) : (
-          totals
-        )}
+        {totals}
 
         {readOnly && (
           <p className={styles.readOnly}><Icon name="check" size={13} />仅展示发给你的工资条</p>
