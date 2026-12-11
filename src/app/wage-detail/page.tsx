@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { WageDetailPage } from "./WageDetailPage";
 
 export const metadata: Metadata = {
-  title: "薪资明细 · 接龙大师",
+  title: "薪资明细",
   description: "单个员工的工资明细",
 };
 

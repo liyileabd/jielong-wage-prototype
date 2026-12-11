@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { WageHome } from "./WageHome";
 
 export const metadata: Metadata = {
-  title: "工资条 · 接龙大师",
+  title: "工资条",
   description: "工资条发放入口与历史记录",
 };
 

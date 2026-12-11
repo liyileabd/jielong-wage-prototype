@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { WageMinePage } from "./WageMinePage";
 
 export const metadata: Metadata = {
-  title: "2026年9月工资条 · 接龙大师",
+  title: "2026年9月工资条",
   description: "员工查看自己的工资条",
 };
 

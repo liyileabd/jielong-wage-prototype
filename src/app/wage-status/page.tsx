@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { WageStatusPage } from "./WageStatusPage";
 
 export const metadata: Metadata = {
-  title: "2026年11月工资 · 接龙大师",
+  title: "2026年11月工资条",
   description: "工资条发放状态与已读统计",
 };
 

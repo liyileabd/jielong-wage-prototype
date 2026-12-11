@@ -4,8 +4,11 @@ import "@/styles/base.css";
 import { PhoneFrame } from "@/components/layout/PhoneFrame";
 
 export const metadata: Metadata = {
-  title: "接龙大师 · 壳子",
-  description: "按原型复刻的可交互壳子，工资条模块预留入口",
+  title: {
+    default: "接龙大师工资条",
+    template: "%s · 接龙大师",
+  },
+  description: "接龙大师工资条的可交互原型",
 };
 
 export const viewport: Viewport = {

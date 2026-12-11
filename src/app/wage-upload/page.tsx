@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { WageUpload } from "./WageUpload";
 
 export const metadata: Metadata = {
-  title: "上传工资表 · 接龙大师",
+  title: "上传工资表",
   description: "上传工资表，填写所属月份与标题",
 };
 
