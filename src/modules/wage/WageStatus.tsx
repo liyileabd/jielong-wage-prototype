@@ -32,6 +32,8 @@ interface WageStatusProps {
   sheetRevoked?: boolean;
   /** 撤回时间（forceRevoked 时记进这一行的发放记录） */
   revokedAt?: string;
+  /** 定时发送时间：给了就在顶部显示灰色定时提示条 */
+  scheduledAt?: string;
 }
 
 const FILTERS: { key: Filter; label: string }[] = [
@@ -50,6 +52,7 @@ export function WageStatus({
   forceRevoked = false,
   sheetRevoked = false,
   revokedAt,
+  scheduledAt,
 }: WageStatusProps) {
   /** 整份撤回的那份用独立 key：同月两条工资条各存各的状态，重发不会冲到有效那份 */
   const storeKey = forceRevoked || sheetRevoked ? revokedSheetKey(batch.id) : batch.id;
@@ -226,6 +229,13 @@ export function WageStatus({
   return (
     <div className={styles.page}>
       <NavBar title={title ?? batch.title.replace("条", "")} backHref={backHref} />
+
+      {scheduledAt && (
+        <div className={styles.scheduledBanner} data-tour="wage-scheduled">
+          <Icon name="clock" size={15} />
+          <span>该工资条定时 {scheduledAt} 发送。</span>
+        </div>
+      )}
 
       {allRevoked && (
         <div className={styles.revokedBanner} data-tour="wage-revoked">

@@ -85,3 +85,10 @@ img {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* 底部面板（role=dialog）打开时，暂时隐藏右下角浮标与决策点角标，避免浮在面板上方 */
+[data-app-frame]:has([role="dialog"]) [data-float-ui="1"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}

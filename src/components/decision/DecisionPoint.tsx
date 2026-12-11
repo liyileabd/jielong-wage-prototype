@@ -189,6 +189,7 @@ export function DecisionPoint({
           <button
             ref={markRef as React.RefObject<HTMLButtonElement>}
             type="button"
+            data-float-ui="1"
             className={`${styles.boxTag} ${
               tagPlace === "left"
                 ? styles.boxTagLeft

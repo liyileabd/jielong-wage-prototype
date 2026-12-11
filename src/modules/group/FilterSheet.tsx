@@ -64,7 +64,7 @@ export function FilterSheet({ open, value, onClose, onConfirm }: FilterSheetProp
   };
 
   return (
-    <div className={styles.overlay}>
+    <div className={styles.overlay} role="dialog" aria-modal="true" aria-label="筛选">
       <div className={styles.panel}>
         <div className={styles.body}>
           <p className={styles.groupTitle}>接龙类型</p>

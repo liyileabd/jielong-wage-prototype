@@ -39,6 +39,9 @@ export function WageStatusPage({ batchId, defaultTitle }: WageStatusPageProps) {
   /** 这份是曾经整份撤回的历史工资条：读它自己的状态，不一定还是撤回态 */
   const sheetRevoked = params.get("sheet") === "revoked";
   const revokedAt = params.get("at") ?? undefined;
+  /** 从「定时发送中」的工资条卡片进来：顶部给出定时提示 */
+  const scheduled = params.get("scheduled") === "1";
+  const scheduledAt = scheduled ? params.get("at") ?? undefined : undefined;
   /** 从工资条页进来的，返回工资条页；直接点群组里的卡片，返回那一页 */
   const backHref =
     params.get("via") === "wage" ? h("wage", { from }) : backTo(from, "wage");
@@ -52,6 +55,7 @@ export function WageStatusPage({ batchId, defaultTitle }: WageStatusPageProps) {
       forceRevoked={forceRevoked}
       sheetRevoked={sheetRevoked}
       revokedAt={revokedAt}
+      scheduledAt={scheduledAt}
     />
   );
 }

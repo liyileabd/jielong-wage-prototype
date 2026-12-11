@@ -453,7 +453,7 @@ export function WageTour() {
 
   /** 右下角浮标：决策点开关 + 新功能指引 */
   const corner = (
-    <div className={styles.corner}>
+    <div className={styles.corner} data-float-ui="1">
       <button
         type="button"
         className={`${styles.decisionBtn} ${decisionOn ? styles.decisionBtnOn : ""}`}

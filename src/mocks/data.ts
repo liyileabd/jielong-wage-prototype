@@ -28,6 +28,21 @@ export const currentUser: User = {
 export const chains: Chain[] = [
   // ---------- 群组内接龙 ----------
   {
+    /** 定时发送中的工资条：卡片标「待发送」，进详情后顶部有灰色定时提示 */
+    id: "w-nov-scheduled",
+    typeName: "工资条",
+    typeTone: "green",
+    title: "2026年11月工资条",
+    owner: "张三",
+    timeAgo: "2026-12-11",
+    participantCount: 38,
+    status: "ongoing",
+    groupId: "g1",
+    groupName: "工作群",
+    wageScheduled: true,
+    wageScheduledAt: "2026-12-12 09:00",
+  },
+  {
     id: "w1",
     typeName: "工资条",
     typeTone: "green",

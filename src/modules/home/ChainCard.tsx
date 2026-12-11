@@ -33,6 +33,10 @@ export function ChainCard({ chain, from, onMore }: ChainCardProps) {
    * 顶部「该工资条已全部撤回」，名单里每个人都是「重发」。
    */
   const revokedQuery = chain.wageRevoked ? { revoked: 1, at: chain.wageRevokedAt } : {};
+  /** 定时发送中的卡片：把定时时间带给详情页，顶部渲染灰色定时提示 */
+  const scheduledQuery = chain.wageScheduled
+    ? { scheduled: 1, at: chain.wageScheduledAt }
+    : {};
   const detailHref = isEmployeeView
     ? h("wage-mine", { from, title: chain.title })
     : isWage
@@ -44,6 +48,7 @@ export function ChainCard({ chain, from, onMore }: ChainCardProps) {
             id: batchId ?? undefined,
             ...sheetQuery,
             ...revokedQuery,
+            ...scheduledQuery,
           })
       : h("detail", { id: chain.id });
 
@@ -66,8 +71,22 @@ export function ChainCard({ chain, from, onMore }: ChainCardProps) {
       </a>
 
       <div className={styles.foot}>
-        <Tag tone={isWage && chain.wageRevoked ? "gray" : chain.status === "ongoing" ? "blue" : "gray"}>
-          {isWage && chain.wageRevoked ? "已撤回" : chain.status === "ongoing" ? "进行中" : "已结束"}
+        <Tag
+          tone={
+            isWage && (chain.wageRevoked || chain.wageScheduled)
+              ? "gray"
+              : chain.status === "ongoing"
+                ? "blue"
+                : "gray"
+          }
+        >
+          {isWage && chain.wageScheduled
+            ? "待发送"
+            : isWage && chain.wageRevoked
+              ? "已撤回"
+              : chain.status === "ongoing"
+                ? "进行中"
+                : "已结束"}
         </Tag>
         <div className={styles.actions}>
           <button

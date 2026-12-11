@@ -24,6 +24,10 @@ export interface Chain {
   wageRevokedAt?: string;
   /** 工资条卡片：这张卡对应的工资批次 id；缺省按标题里的年月解析（已撤回的旧卡标题可能不是它的月份） */
   wageBatchId?: string;
+  /** 工资条卡片：定时发送中——卡片显示「待发送」，详情页顶部给出灰色定时提示 */
+  wageScheduled?: boolean;
+  /** 定时发送的时间点（如 2026-12-12 09:00） */
+  wageScheduledAt?: string;
 }
 
 export interface Group {
