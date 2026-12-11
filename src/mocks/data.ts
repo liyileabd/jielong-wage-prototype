@@ -78,7 +78,7 @@ export const chains: Chain[] = [
     owner: "张三",
     timeAgo: "2026-10-25",
     participantCount: 37,
-    status: "ongoing",
+    status: "ended",
     groupId: "g1",
     groupName: "工作群",
   },

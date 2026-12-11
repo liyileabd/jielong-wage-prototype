@@ -66,8 +66,8 @@ export function ChainCard({ chain, from, onMore }: ChainCardProps) {
       </a>
 
       <div className={styles.foot}>
-        <Tag tone={chain.status === "ongoing" ? "blue" : "gray"}>
-          {chain.status === "ongoing" ? "进行中" : "已结束"}
+        <Tag tone={isWage && chain.wageRevoked ? "gray" : chain.status === "ongoing" ? "blue" : "gray"}>
+          {isWage && chain.wageRevoked ? "已撤回" : chain.status === "ongoing" ? "进行中" : "已结束"}
         </Tag>
         <div className={styles.actions}>
           <button
