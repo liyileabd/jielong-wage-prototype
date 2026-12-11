@@ -119,12 +119,11 @@
   min-width: 0;
 }
 
-/* 工资条负责人：多人时用顿号连接，过长省略 */
+/* 工资条负责人：多人用逗号连接；允许换行，保证选中人全部展示不被裁掉 */
 .owners {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.5;
+  word-break: break-all;
 }
 
 .chev {

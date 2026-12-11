@@ -31,18 +31,24 @@ export function WageOwner() {
   // 进入时回显上次选的负责人；没有记录时默认群主本人
   // 静态导出构建时会预渲染，初始值里的 localStorage 读不到，放 effect 里客户端再读
   const [checked, setChecked] = useState<string[]>([group.ownerName]);
+  const [hydrated, setHydrated] = useState(false);
   const [keyword, setKeyword] = useState("");
   useEffect(() => {
     setChecked(getWageOwners(group.id, [group.ownerName]));
+    setHydrated(true);
   }, [group.id, group.ownerName]);
 
+  // 勾选状态一旦变化就落盘。不能把 setWageOwners 写在 setChecked 的 updater 里：
+  // React 会重放/丢弃 updater 的副作用，导致勾选结果没保存、外面仍只显示群主一人。
+  useEffect(() => {
+    if (!hydrated) return;
+    setWageOwners(group.id, checked);
+  }, [checked, group.id, hydrated]);
+
   const toggle = (name: string) => {
-    setChecked((prev) => {
-      const next = prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name];
-      // 勾选即保存：用户可能点「确认」，也可能被新手指引带走，两种情况都要留住选择
-      setWageOwners(group.id, next);
-      return next;
-    });
+    setChecked((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
+    );
   };
 
   const confirm = () => {
