@@ -26,7 +26,8 @@ export interface WageTourStep {
   targets?: string[];
   place: "top" | "bottom" | "left" | "right";
   title: string;
-  desc: string;
+  /** 气泡正文；留空则只显示标题 */
+  desc?: string;
   openSheet?: boolean;
   /** 气泡钉在顶部、不画箭头：目标所在的面板铺满下半屏时用，别把面板盖住 */
   pinTop?: boolean;
@@ -44,7 +45,6 @@ const STEPS: WageTourStep[] = [
     target: "group-card",
     place: "bottom",
     title: "从「工作群」开始",
-    desc: "工资条是群组里的新工具，和接龙、打卡并列，只挂在「工作群」下，班级里没有。先点开这个工作群。",
   },
   {
     page: "group-detail",

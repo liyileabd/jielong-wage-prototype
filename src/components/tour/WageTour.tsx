@@ -548,7 +548,7 @@ export function WageTour() {
             </button>
           </div>
           <h3 className={styles.title}>{step.title}</h3>
-          <p className={styles.desc}>{step.desc}</p>
+          {step.desc && <p className={styles.desc}>{step.desc}</p>}
           <div className={styles.foot}>
             <button
               type="button"
