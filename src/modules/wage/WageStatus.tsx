@@ -24,7 +24,7 @@ interface WageStatusProps {
   title?: string;
   backHref: string;
   showWarning?: boolean;
-  /** 橙条点进去处理匹配；缺省回上一页 */
+  /** 兼容旧调用：橙条现在只是提示，不再跳转 */
   warningHref?: string;
   /** 从「已撤回」的卡片进来：整份已撤回，每行操作是「重发」，不留独立的已撤回记录 */
   forceRevoked?: boolean;
@@ -48,7 +48,6 @@ export function WageStatus({
   title,
   backHref,
   showWarning = false,
-  warningHref,
   forceRevoked = false,
   sheetRevoked = false,
   revokedAt,
@@ -141,7 +140,8 @@ export function WageStatus({
    * （未发送的行按钮是「发送」，指它讲不了撤回）。
    */
   const tourRowId = rows[0]?.id;
-  const tourSentId = rows.find((person) => person.state !== "unsent")?.id;
+  /** 没有已发送行时（如 11 月全员未发送），锚点退回第一行，保证引导仍能框住按钮 */
+  const tourSentId = rows.find((person) => person.state !== "unsent")?.id ?? rows[0]?.id;
 
   /**
    * 一行的发送 / 撤回。
@@ -244,14 +244,14 @@ export function WageStatus({
       )}
 
       {showWarning && !isRevoked && (
-        <a
-          href={warningHref ?? backHref}
+        <div
           className={styles.warning}
           data-tour="wage-warning"
+          role="note"
         >
           <span>有{batch.anomalyCount ?? 0}条数据异常，请去电脑上处理</span>
           <Icon name="chevron" size={16} />
-        </a>
+        </div>
       )}
 
       <div className={styles.head}>

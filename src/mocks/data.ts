@@ -714,12 +714,13 @@ export const wageEmployees: WageEmployee[] = [
 ];
 
 /**
- * 各批次的状态按「均匀」铺开，保证「未发送 / 未查看 / 已查看」三个 tab 都有数据。
- * 11 月 10 人：3 / 3 / 4；10 月 12 人：3 / 4 / 5；9 月 11 人：全部已查看
+ * 11 月是定时发送中的新工资条，还没正式发：全员「未发送」，
+ * 发放列表里每行的按钮都是「发送」，不出现「撤回 / 重发」。
+ * 10 月 12 人：3 / 4 / 5；9 月 11 人：全部已查看（保留均匀铺开，供其它页演示）。
  */
-const novemberEmployees = wageEmployees.slice(0, 10).map((employee, index) => ({
+const novemberEmployees = wageEmployees.slice(0, 10).map((employee) => ({
   ...employee,
-  state: index < 3 ? ("unsent" as const) : index < 6 ? ("unread" as const) : ("read" as const),
+  state: "unsent" as const,
 }));
 
 const octoberEmployees = wageEmployees.map((employee, index) => ({
