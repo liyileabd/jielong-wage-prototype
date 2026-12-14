@@ -206,6 +206,23 @@
   margin-top: 3px;
   font-size: var(--fs-17);
   color: var(--text-1);
+  caret-color: var(--brand);
+  background: transparent;
+  border-radius: 4px;
+  outline: none;
+}
+
+.titleInput::placeholder {
+  color: var(--text-4);
+}
+
+/* 整行都能点进输入框，聚焦时给一条细下划线，明确「这里可以改」 */
+.titleCell {
+  cursor: text;
+}
+
+.titleCell:focus-within .titleInput {
+  box-shadow: inset 0 -1px 0 var(--brand-border);
 }
 
 .chevron {

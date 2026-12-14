@@ -18,16 +18,27 @@ const WHEEL_PAD = 72;
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
+/** 没有查询串时的默认月份 */
+const DEFAULT_MONTH = "2026-11";
+
 export function WageUpload() {
   const params = useSearchParams();
+  /**
+   * 静态导出是预渲染的骨架，查询串要等挂载后才读得到。
+   * 先按默认值渲染、挂载后再套用 URL 参数，避免 hydration 不一致
+   * 把整棵树重建（重建会把正在输入的标题冲掉，表现为「点不进去 / 改不了」）。
+   */
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+
   /** 来源，从工资条页带过来，返回时带回去 */
-  const from = params.get("from");
+  const from = ready ? params.get("from") : null;
   /** 沿用上月：复用上月工资表数据，不走文件上传 */
-  const isReuse = params.get("mode") === "reuse";
-  const paramSource = params.get("source") ?? "";
-  const [reused, setReused] = useState(isReuse);
+  const reuseParam = ready && params.get("mode") === "reuse";
+  const paramSource = ready ? params.get("source") ?? "" : "";
+  const [reused, setReused] = useState(false);
   /** 沿用的来源月份，可在「选择数据来源」里切换 */
-  const [source, setSource] = useState(paramSource);
+  const [source, setSource] = useState("");
   /** 2026-10 → 2026年10月 */
   const sourceLabel = /^\d{4}-\d{2}$/.test(source)
     ? `${source.slice(0, 4)}年${Number(source.slice(5))}月`
@@ -38,12 +49,14 @@ export function WageUpload() {
   const sourceSent = sourceBatch
     ? sourceBatch.employees.filter((person) => person.state !== "unsent").length
     : 0;
-  const paramMonth = params.get("month") ?? "";
-  const initialMonth = /^\d{4}-\d{2}$/.test(paramMonth) ? paramMonth : "2026-11";
-  const [month, setMonth] = useState(initialMonth);
+  const paramMonth = ready ? params.get("month") ?? "" : "";
+  const [month, setMonth] = useState(DEFAULT_MONTH);
   /** 可选来源：早于当前月份的发放记录 */
   const sourceOptions = wageBatches.filter((item) => item.month < month);
-  const [title, setTitle] = useState(titleForMonth(initialMonth));
+  const [title, setTitle] = useState(titleForMonth(DEFAULT_MONTH));
+  /** 用户手动改过标题后，切月份不再自动覆盖 */
+  const titleTouched = useRef(false);
+  const titleInputRef = useRef<HTMLInputElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [draftYear, setDraftYear] = useState(2026);
@@ -55,6 +68,18 @@ export function WageUpload() {
   const monthRef = useRef<HTMLDivElement>(null);
   const yearTimer = useRef<number>(0);
   const monthTimer = useRef<number>(0);
+
+  /** 挂载后再套用 URL 参数（沿用上月 / 来源 / 月份） */
+  useEffect(() => {
+    if (!ready) return;
+    const next = /^\d{4}-\d{2}$/.test(paramMonth) ? paramMonth : DEFAULT_MONTH;
+    setMonth(next);
+    setTitle((prev) => (titleTouched.current ? prev : titleForMonth(next)));
+    setReused(reuseParam);
+    setSource(paramSource);
+    // 只在挂载后应用一次
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   const openSheet = () => {
     const [year, mon] = month.split("-").map(Number);
@@ -183,15 +208,23 @@ export function WageUpload() {
             <Icon name="chevron" size={16} className={styles.chevron} />
           </button>
 
-          <div className={styles.cell}>
+          <div
+            className={`${styles.cell} ${styles.titleCell}`}
+            onClick={() => titleInputRef.current?.focus()}
+          >
             <span className={styles.cellMain}>
               <span className={styles.label}>
                 <i>*</i>标题
               </span>
               <input
+                ref={titleInputRef}
                 className={styles.titleInput}
                 value={title}
-                onChange={(event) => setTitle(event.target.value)}
+                placeholder="填写工资条标题"
+                onChange={(event) => {
+                  titleTouched.current = true;
+                  setTitle(event.target.value);
+                }}
                 aria-label="工资条标题"
               />
             </span>
